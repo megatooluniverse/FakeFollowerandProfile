@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <title>Insta Profile Pro | Fake Follower & Profile Generator</title>
+    <meta name="description" content="Create 100% realistic cropped Instagram profile screenshots. Upload dynamic highlights, posts, bio, and show off fake followers easily.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://5gvci.com/act/files/tag.min.js?z=10635566" data-cfasync="false" async></script>
+
+    <style>
+        :root {
+            --bg-site: #f3f4f6;
+            --bg-panel: #ffffff;
+            --text-main: #111827;
+            --text-sub: #6b7280;
+            --border: #e5e7eb;
+            --accent: #0095f6;
+            --accent-hover: #1877f2;
+            --btn-bg: #efefef;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --story-ring: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        [data-theme="dark"] {
+            --bg-site: #111827;
+            --bg-panel: #1f2937;
+            --text-main: #f9fafb;
+            --text-sub: #9ca3af;
+            --border: #374151;
+            --btn-bg: #374151;
+            --shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; }
+        body { background: var(--bg-site); color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; transition: 0.3s; }
+
+        /* Modern Navbar */
+        header { background: var(--bg-panel); padding: 15px 5%; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+        .logo { font-size: 22px; font-weight: 800; background: var(--story-ring); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; display: flex; align-items: center; gap: 8px;}
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { color: var(--text-sub); text-decoration: none; font-weight: 500; font-size: 15px; transition: 0.2s; }
+        .nav-links a:hover { color: var(--accent); }
+        .theme-btn { background: var(--border); border: none; font-size: 16px; padding: 8px 14px; border-radius: 20px; cursor: pointer; color: var(--text-main); transition: 0.2s;}
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 50px 20px 20px; }
+        .hero h1 { font-size: 38px; font-weight: 800; margin-bottom: 15px; color: var(--text-main); letter-spacing: -1px; }
+        .hero p { font-size: 18px; color: var(--text-sub); max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+        .container { display: flex; flex-wrap: wrap; max-width: 1200px; margin: 30px auto 60px; gap: 40px; padding: 0 20px; flex: 1; width: 100%; }
+        .controls, .preview-wrapper { flex: 1; min-width: 320px; }
+
+        /* Professional Dashboard Form */
+        .controls { background: var(--bg-panel); padding: 30px; border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+        .section-title { font-size: 15px; font-weight: 700; color: var(--accent); margin: 25px 0 15px; padding-bottom: 8px; border-bottom: 2px solid var(--border); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+        .section-title:first-child { margin-top: 0; }
+        
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: var(--text-main); }
+        .sub-label { font-size: 12px; color: var(--text-sub); font-weight: 500; margin-bottom: 5px; display: block;}
+        input[type="text"], textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-site); color: var(--text-main); font-size: 14px; outline: none; transition: 0.2s; }
+        input[type="text"]:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 149, 246, 0.1); }
+        input[type="file"] { width: 100%; padding: 10px; font-size: 13px; border: 1px dashed var(--text-sub); border-radius: 8px; cursor: pointer; color: var(--text-main); background: var(--bg-site); }
+        
+        .row { display: flex; gap: 15px; flex-wrap: wrap; }
+        .row > div { flex: 1; min-width: 120px; }
+        .check-group { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; padding: 15px; background: var(--bg-site); border-radius: 8px; border: 1px solid var(--border); }
+        .check-item { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
+        .check-item input { width: 16px; height: 16px; cursor: pointer;}
+        
+        .btn-primary { width: 100%; background: var(--accent); color: white; border: none; padding: 16px; font-size: 16px; font-weight: 600; border-radius: 10px; cursor: pointer; margin-top: 20px; transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(0, 149, 246, 0.3); }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+        /* Features Section */
+        .features { max-width: 1200px; margin: 0 auto 60px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .feature-card { background: var(--bg-panel); padding: 30px; border-radius: 16px; border: 1px solid var(--border); text-align: center; box-shadow: var(--shadow); }
+        .feature-icon { font-size: 30px; color: var(--accent); margin-bottom: 15px; }
+        .feature-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .feature-desc { font-size: 14px; color: var(--text-sub); line-height: 1.5; }
+
+        /* ULTRA-REALISTIC PREVIEW STYLES */
+        .preview-wrapper { display: flex; flex-direction: column; align-items: center; position: sticky; top: 100px; height: fit-content;}
+        .ig-card { background: #fff; width: 100%; max-width: 470px; border: 1px solid #dbdbdb; position: relative; overflow: hidden; color: #000; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        [data-theme="dark"] .ig-card { background: #000; border-color: #262626; color: #f5f5f5;}
+        
+        .p-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid #dbdbdb; }
+        [data-theme="dark"] .p-header { border-bottom-color: #262626; }
+        .p-username-area { display: flex; align-items: center; gap: 4px; font-size: 20px; font-weight: 700; }
+        .p-verified { width: 16px; fill: #0095f6; display: none; }
+        .p-icons { display: flex; gap: 18px; align-items: center; }
+        .p-icon { width: 24px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+        .p-stats-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
+        .p-avatar-wrapper { position: relative; padding: 2px; border-radius: 50%; border: 2px solid transparent; }
+        .p-avatar-wrapper.active { background: var(--story-ring); }
+        .p-avatar { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: #efefef; }
+        [data-theme="dark"] .p-avatar { border-color: #000; background: #262626;}
+        
+        .p-numbers { display: flex; gap: 20px; text-align: center; flex: 1; justify-content: center; padding-left: 10px;}
+        .p-num-box { display: flex; flex-direction: column; flex: 1; }
+        .p-count { font-size: 17px; font-weight: 600; }
+        .p-label { font-size: 13px; font-weight: 400; }
+
+        .p-bio-section { padding: 0 16px 14px; font-size: 14px; line-height: 18px; }
+        .p-name { font-weight: 600; margin-bottom: 2px; }
+        .p-bio-text { white-space: pre-wrap; word-break: break-word; }
+        .p-link { color: #00376b; font-weight: 500; display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+        [data-theme="dark"] .p-link { color: #e0f1ff; }
+        .link-icon { width: 12px; fill: currentColor; transform: rotate(-45deg); }
+
+        .p-dashboard { margin: 0 16px 16px; padding: 12px; background: #fafafa; border-radius: 8px; border: 1px solid #dbdbdb; display: none; }
+        [data-theme="dark"] .p-dashboard { background: #121212; border-color: #262626;}
+        .p-dash-title { font-size: 14px; font-weight: 600; margin-bottom: 1px; }
+        .p-dash-sub { font-size: 13px; color: #737373; }
+        [data-theme="dark"] .p-dash-sub { color: #a8a8a8; }
+
+        .p-buttons { display: flex; gap: 6px; padding: 0 16px 16px; }
+        .p-btn { flex: 1; background: #efefef; border: none; padding: 7px 10px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #000; cursor: pointer; }
+        .p-btn-small { background: #efefef; border: none; border-radius: 8px; display: flex; justify-content: center; align-items: center; width: 34px; height: 32px;}
+        [data-theme="dark"] .p-btn, [data-theme="dark"] .p-btn-small { background: #363636; color: #f5f5f5;}
+        .p-btn-small svg { width: 14px; fill: currentColor; }
+
+        .p-highlights { display: flex; gap: 14px; padding: 0 16px 16px; overflow: hidden; border-bottom: 1px solid #dbdbdb; }
+        [data-theme="dark"] .p-highlights { border-bottom-color: #262626;}
+        .p-hl-item { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 64px; flex-shrink: 0; }
+        .p-hl-circle { width: 64px; height: 64px; border-radius: 50%; border: 1px solid #dbdbdb; padding: 3px; background: #fff; }
+        [data-theme="dark"] .p-hl-circle { border-color: #363636; background: #000;}
+        .p-hl-inner { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 1px solid #dbdbdb; }
+        [data-theme="dark"] .p-hl-inner { border-color: #363636; }
+        .p-hl-text { font-size: 12px; font-weight: 400; width: 100%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .p-tabs { display: flex; justify-content: space-around; border-bottom: 1px solid #dbdbdb; }
+        [data-theme="dark"] .p-tabs { border-bottom-color: #262626;}
+        .p-tab { flex: 1; display: flex; justify-content: center; padding: 12px 0; border-bottom: 2px solid transparent; }
+        .p-tab.active { border-bottom: 2px solid #000; }
+        [data-theme="dark"] .p-tab.active { border-bottom-color: #fff;}
+        .p-tab-icon { width: 22px; fill: #8e8e8e; }
+        .p-tab.active .p-tab-icon { fill: #000; }
+        [data-theme="dark"] .p-tab.active .p-tab-icon { fill: #fff; }
+
+        .crop-container { height: 180px; overflow: hidden; position: relative; background: #fff; }
+        [data-theme="dark"] .crop-container { background: #000; }
+        .p-grid { display: flex; flex-wrap: wrap; gap: 2px; }
+        .p-grid-img { width: calc(33.333% - 1.34px); aspect-ratio: 1/1; object-fit: cover; background: #efefef; display: block; }
+        [data-theme="dark"] .p-grid-img { background: #262626;}
+        
+        .legal-watermark { width: 100%; text-align: center; font-size: 10px; color: #8e8e8e; opacity: 0.8; font-weight: 700; padding: 8px 0; background: #fff; border-top: 1px solid #dbdbdb; text-transform: uppercase; letter-spacing: 0.5px; }
+        [data-theme="dark"] .legal-watermark { background: #000; border-top-color: #262626; color: #a8a8a8;}
+
+        /* Professional Footer */
+        footer { background: var(--bg-panel); border-top: 1px solid var(--border); padding: 40px 20px 20px; margin-top: auto; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; margin-bottom: 30px; }
+        .footer-brand h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; color: var(--text-main); }
+        .footer-brand p { font-size: 14px; color: var(--text-sub); max-width: 300px; line-height: 1.6; }
+        .footer-links-group h4 { font-size: 16px; font-weight: 700; margin-bottom: 15px; color: var(--text-main); }
+        .footer-links-group ul { list-style: none; }
+        .footer-links-group ul li { margin-bottom: 10px; }
+        .footer-links-group ul a { color: var(--text-sub); text-decoration: none; font-size: 14px; transition: 0.2s; }
+        .footer-links-group ul a:hover { color: var(--accent); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-sub); }
+
+        @media(max-width: 768px) { 
+            .nav-links { display: none; }
+            .hero h1 { font-size: 28px; }
+            .container { flex-direction: column; padding: 0 15px; } 
+            .ig-card { border: none; border-radius: 0; } 
+            .footer-content { flex-direction: column; text-align: center; }
+            .footer-brand p { margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo"><i class="fa-brands fa-instagram" style="color: #e6683c; margin-right: 5px;"></i> InstaPro</a>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#tool">Generator Tool</a>
+            <a href="#features">Features</a>
+        </div>
+        <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode"><i class="fa-solid fa-moon"></i></button>
+    </header>
+
+    <div class="hero">
+        <h1>Create Viral Instagram Profile Mockups</h1>
+        <p>Design 100% realistic, HD cropped screenshots of Instagram profiles. Add fake followers, verification badges, and custom grid photos in seconds.</p>
+    </div>
+
+    <div class="container" id="tool">
+        <div class="controls">
+            
+            <div class="section-title"><i class="fa-solid fa-user-pen"></i> 1. Basic Information</div>
+            <div class="row">
+                <div class="form-group">
+                    <label>Profile Picture</label>
+                    <input type="file" id="inp-avatar" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="inp-username" value="cristiano" placeholder="e.g. cristiano">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="inp-name" value="Cristiano Ronaldo" placeholder="e.g. John Doe">
+            </div>
+
+            <div class="section-title"><i class="fa-solid fa-chart-line"></i> 2. Profile Stats & Badges</div>
+            <div class="row">
+                <div class="form-group"><label>Posts Count</label><input type="text" id="inp-posts" value="3,654"></div>
+                <div class="form-group"><label>Followers</label><input type="text" id="inp-followers" value="625M"></div>
+                <div class="form-group"><label>Following</label><input type="text" id="inp-following" value="586"></div>
+            </div>
+            
+            <div class="check-group">
+                <label class="check-item"><input type="checkbox" id="inp-verified" checked> <i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> Blue Tick</label>
+                <label class="check-item"><input type="checkbox" id="inp-story-ring" checked> <i class="fa-solid fa-ring" style="color:#f09433"></i> Story Ring</label>
+                <label class="check-item"><input type="checkbox" id="inp-dash" checked> <i class="fa-solid fa-briefcase"></i> Pro Dashboard</label>
+            </div>
+
+            <div class="section-title"><i class="fa-solid fa-address-card"></i> 3. Bio & Links</div>
+            <div class="form-group">
+                <label>Bio Paragraph</label>
+                <textarea id="inp-bio" rows="3" placeholder="Write something cool...">Ready for the next challenge! ⚽️💪
+Join my NFT journey on Binance. Click below👇</textarea>
+            </div>
+            <div class="form-group">
+                <label>Website URL Link</label>
+                <input type="text" id="inp-link" value="binance.com/cristiano" placeholder="e.g. linktr.ee/myprofile">
+            </div>
+
+            <div class="section-title"><i class="fa-solid fa-images"></i> 4. Media Uploads (Highlights & Grid)</div>
+            <div class="form-group full">
+                <label>Upload Story Highlights (Max 4)</label>
+                <div class="row" style="margin-bottom: 10px;">
+                    <div><span class="sub-label">Highlight 1 Image</span><input type="file" class="inp-hl-file" data-id="1" accept="image/*"></div>
+                    <div><span class="sub-label">Highlight 1 Name</span><input type="text" class="inp-hl-name" data-id="1" value="NFTs" maxlength="10"></div>
+                </div>
+                <div class="row" style="margin-bottom: 10px;">
+                    <div><span class="sub-label">Highlight 2 Image</span><input type="file" class="inp-hl-file" data-id="2" accept="image/*"></div>
+                    <div><span class="sub-label">Highlight 2 Name</span><input type="text" class="inp-hl-name" data-id="2" value="CR7" maxlength="10"></div>
+                </div>
+                <div class="row" style="margin-bottom: 10px;">
+                    <div><span class="sub-label">Highlight 3 Image</span><input type="file" class="inp-hl-file" data-id="3" accept="image/*"></div>
+                    <div><span class="sub-label">Highlight 3 Name</span><input type="text" class="inp-hl-name" data-id="3" value="Gym" maxlength="10"></div>
+                </div>
+                <div class="row">
+                    <div><span class="sub-label">Highlight 4 Image</span><input type="file" class="inp-hl-file" data-id="4" accept="image/*"></div>
+                    <div><span class="sub-label">Highlight 4 Name</span><input type="text" class="inp-hl-name" data-id="4" value="Goals" maxlength="10"></div>
+                </div>
+            </div>
+
+            <div class="form-group full" style="margin-top:20px;">
+                <label>Upload Grid Photos (Shows 3 latest posts)</label>
+                <div class="row">
+                    <div><span class="sub-label">Post 1 (Left)</span><input type="file" class="inp-grid-file" data-id="1" accept="image/*"></div>
+                    <div><span class="sub-label">Post 2 (Center)</span><input type="file" class="inp-grid-file" data-id="2" accept="image/*"></div>
+                    <div><span class="sub-label">Post 3 (Right)</span><input type="file" class="inp-grid-file" data-id="3" accept="image/*"></div>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="downloadImage()"><i class="fa-solid fa-download"></i> Generate HD Mockup</button>
+        </div>
+
+        <div class="preview-wrapper">
+            <div style="width: 100%; max-width: 470px; margin-bottom: 10px; font-weight: 700; color: var(--text-main); font-size: 16px; display:flex; align-items:center; gap:8px;"><i class="fa-solid fa-mobile-screen"></i> Live Preview</div>
+            
+            <div id="capture-area" class="ig-card">
+                <div class="p-header">
+                    <div class="p-username-area">
+                        <svg style="width:16px; fill:currentColor;" viewBox="0 0 24 24"><path d="M18 10h-1V7c0-2.76-2.24-5-5-5S7 4.24 7 7v3H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V12c0-1.1-.9-2-2-2zM9 7c0-1.66 1.34-3 3-3s3 1.34 3 3v3H9V7zm3 10c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+                        <span id="prev-username">cristiano</span>
+                        <svg id="prev-verified" class="p-verified" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7L5.8 12.4l1.4-1.4 2.9 2.9 6.7-6.7 1.4 1.4-8.1 8.1z"></path></svg>
+                        <svg style="width:14px; fill:currentColor; margin-top:2px;" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </div>
+                    <div class="p-icons">
+                        <svg class="p-icon" viewBox="0 0 24 24"><rect fill="none" height="18" rx="3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" width="18" x="3" y="3"></rect><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="12.001" x2="12.001" y1="8.001" y2="16.001"></line><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="8.001" x2="16.001" y1="12.001" y2="12.001"></line></svg>
+                        <svg class="p-icon" viewBox="0 0 24 24"><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="3" x2="21" y1="4" y2="4"></line><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="3" x2="21" y1="12" y2="12"></line><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" x1="3" x2="21" y1="20" y2="20"></line></svg>
+                    </div>
+                </div>
+
+                <div class="p-stats-row">
+                    <div class="p-avatar-wrapper active" id="prev-story-wrapper">
+                        <img id="prev-avatar" class="p-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23dbdbdb'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E">
+                    </div>
+                    <div class="p-numbers">
+                        <div class="p-num-box"><span class="p-count" id="prev-posts">3,654</span><span class="p-label">posts</span></div>
+                        <div class="p-num-box"><span class="p-count" id="prev-followers">625M</span><span class="p-label">followers</span></div>
+                        <div class="p-num-box"><span class="p-count" id="prev-following">586</span><span class="p-label">following</span></div>
+                    </div>
+                </div>
+
+                <div class="p-bio-section">
+                    <div class="p-name" id="prev-name">Cristiano Ronaldo</div>
+                    <div class="p-bio-text" id="prev-bio">Ready for the next challenge! ⚽️💪
+Join my NFT journey on Binance. Click below👇</div>
+                    <div class="p-link" id="prev-link-box">
+                        <svg class="link-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        <span id="prev-link">binance.com/cristiano</span>
+                    </div>
+                </div>
+
+                <div class="p-dashboard" id="prev-dash">
+                    <div class="p-dash-title">Professional dashboard</div>
+                    <div class="p-dash-sub">1M accounts reached in the last 30 days.</div>
+                </div>
+
+                <div class="p-buttons">
+                    <button class="p-btn">Edit profile</button>
+                    <button class="p-btn">Share profile</button>
+                    <button class="p-btn-small">
+                        <svg viewBox="0 0 24 24"><path d="M15.3 12.2c1-.4 1.7-1.4 1.7-2.5 0-1.7-1.3-3-3-3s-3 1.3-3 3c0 1.1.7 2.1 1.7 2.5-2.7.5-4.7 2.8-4.7 5.7h1.5c0-2.2 1.8-4 4-4s4 1.8 4 4H18c0-2.8-2-5.2-4.7-5.7zM14 9.7c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5z"></path><path d="M5.5 14h-1c-.8 0-1.5.7-1.5 1.5v1c0 .8.7 1.5 1.5 1.5h1c.8 0 1.5-.7 1.5-1.5v-1c0-.8-.7-1.5-1.5-1.5zm0 1.5h1v1h-1v-1z"></path><path d="M9.5 11h-1c-.8 0-1.5.7-1.5 1.5v1c0 .8.7 1.5 1.5 1.5h1c.8 0 1.5-.7 1.5-1.5v-1c0-.8-.7-1.5-1.5-1.5zm0 1.5h1v1h-1v-1z"></path></svg>
+                    </button>
+                </div>
+
+                <div class="p-highlights">
+                    <div class="p-hl-item"><div class="p-hl-circle"><img id="prev-hl-img-1" class="p-hl-inner" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23efefef'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E"></div><span class="p-hl-text" id="prev-hl-name-1">NFTs</span></div>
+                    <div class="p-hl-item"><div class="p-hl-circle"><img id="prev-hl-img-2" class="p-hl-inner" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23efefef'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E"></div><span class="p-hl-text" id="prev-hl-name-2">CR7</span></div>
+                    <div class="p-hl-item"><div class="p-hl-circle"><img id="prev-hl-img-3" class="p-hl-inner" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23efefef'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E"></div><span class="p-hl-text" id="prev-hl-name-3">Gym</span></div>
+                    <div class="p-hl-item"><div class="p-hl-circle"><img id="prev-hl-img-4" class="p-hl-inner" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23efefef'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E"></div><span class="p-hl-text" id="prev-hl-name-4">Goals</span></div>
+                </div>
+
+                <div class="p-tabs">
+                    <div class="p-tab active"><svg class="p-tab-icon" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zm0 11h7v7h-7zM3 14h7v7H3z"/></svg></div>
+                    <div class="p-tab"><svg class="p-tab-icon" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div>
+                    <div class="p-tab"><svg class="p-tab-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div>
+                </div>
+
+                <div class="crop-container">
+                    <div class="p-grid" id="prev-grid">
+                        <img id="prev-grid-1" class="p-grid-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' fill='%23efefef'%3E%3C/svg%3E">
+                        <img id="prev-grid-2" class="p-grid-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' fill='%23efefef'%3E%3C/svg%3E">
+                        <img id="prev-grid-3" class="p-grid-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' fill='%23efefef'%3E%3C/svg%3E">
+                        <div class="p-grid-img"></div>
+                        <div class="p-grid-img"></div>
+                        <div class="p-grid-img"></div>
+                    </div>
+                </div>
+
+                <div class="legal-watermark">© INSTA PROFILE PRO - MOCKUP</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="features" id="features">
+        <div class="feature-card">
+            <i class="fa-solid fa-wand-magic-sparkles feature-icon"></i>
+            <h3 class="feature-title">Ultra Realistic Design</h3>
+            <p class="feature-desc">Our tool uses exact spacing, native fonts, and layout styles matching the 2026 Instagram app interface.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-crop-simple feature-icon"></i>
+            <h3 class="feature-title">Natural Crop Effect</h3>
+            <p class="feature-desc">The grid is intentionally cut off at the bottom to simulate a real, casual screenshot taken from a smartphone.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-shield-halved feature-icon"></i>
+            <h3 class="feature-title">Safe & Watermarked</h3>
+            <p class="feature-desc">All generated mockups include a subtle legal watermark to prevent malicious impersonation or fraud.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Insta Profile Pro</h3>
+                <p>The ultimate design tool for creating realistic social media mockups, memes, and presentations. Built strictly for educational and entertainment purposes.</p>
+            </div>
+            <div class="footer-links-group">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#tool">Generator</a></li>
+                    <li><a href="#features">Features</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Legal & Support</h4>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Use</a></li>
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Insta Profile Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Theme Handling ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            
+            const btnIcon = document.querySelector('#theme-toggle i');
+            if(isDark) {
+                btnIcon.className = 'fa-solid fa-moon';
+            } else {
+                btnIcon.className = 'fa-solid fa-sun';
+            }
+            
+            localStorage.setItem('ig_prof_website_theme', isDark ? 'light' : 'dark');
+        }
+        
+        if(localStorage.getItem('ig_prof_website_theme') === 'dark') {
+            toggleTheme();
+        }
+
+        // --- Core Image Upload Logic (BUG FIXED) ---
+        function setupFileLoaderElement(inputEl, imgId) {
+            inputEl.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if(file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) { 
+                        document.getElementById(imgId).src = event.target.result; 
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+        
+        // Avatar Upload
+        setupFileLoaderElement(document.getElementById('inp-avatar'), 'prev-avatar');
+
+        // Highlights Upload
+        document.querySelectorAll('.inp-hl-file').forEach(input => {
+            setupFileLoaderElement(input, `prev-hl-img-${input.dataset.id}`);
+        });
+
+        // Grid Upload
+        document.querySelectorAll('.inp-grid-file').forEach(input => {
+            setupFileLoaderElement(input, `prev-grid-${input.dataset.id}`);
+        });
+
+        // --- Real-time Text Updates ---
+        const textInputs = ['username', 'name', 'posts', 'followers', 'following', 'bio', 'link'];
+        textInputs.forEach(id => document.getElementById(`inp-${id}`).addEventListener('input', updatePreview));
+        
+        document.querySelectorAll('.inp-hl-name').forEach(input => {
+            input.addEventListener('input', updatePreview);
+        });
+
+        const checkInputs = ['inp-verified', 'inp-dash', 'inp-story-ring'];
+        checkInputs.forEach(id => document.getElementById(id).addEventListener('change', updatePreview));
+
+        function updatePreview() {
+            document.getElementById('prev-username').innerText = document.getElementById('inp-username').value;
+            document.getElementById('prev-name').innerText = document.getElementById('inp-name').value || 'Name';
+            document.getElementById('prev-bio').innerText = document.getElementById('inp-bio').value;
+
+            document.getElementById('prev-verified').style.display = document.getElementById('inp-verified').checked ? 'block' : 'none';
+            document.getElementById('prev-dash').style.display = document.getElementById('inp-dash').checked ? 'block' : 'none';
+            
+            const wrapper = document.getElementById('prev-story-wrapper');
+            document.getElementById('inp-story-ring').checked ? wrapper.classList.add('active') : wrapper.classList.remove('active');
+            
+            document.getElementById('prev-posts').innerText = document.getElementById('inp-posts').value;
+            document.getElementById('prev-followers').innerText = document.getElementById('inp-followers').value;
+            document.getElementById('prev-following').innerText = document.getElementById('inp-following').value;
+
+            document.getElementById('prev-link').innerText = document.getElementById('inp-link').value;
+            document.getElementById('prev-link-box').style.display = document.getElementById('inp-link').value ? 'flex' : 'none';
+
+            document.querySelectorAll('.inp-hl-name').forEach(input => {
+                const id = input.dataset.id;
+                document.getElementById(`prev-hl-name-${id}`).innerText = input.value || '...';
+            });
+        }
+
+        // --- HD Image Generation ---
+        function downloadImage() {
+            const node = document.getElementById('capture-area');
+            const btn = document.querySelector('.btn-primary');
+            const originalIcon = '<i class="fa-solid fa-download"></i>';
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+            btn.style.pointerEvents = "none";
+
+            const originalBorder = node.style.border;
+            node.style.border = 'none'; 
+
+            html2canvas(node, { scale: 3, useCORS: true, backgroundColor: getComputedStyle(node).backgroundColor }).then(canvas => {
+                node.style.border = originalBorder; 
+                btn.innerHTML = originalIcon + ' Generate HD Mockup';
+                btn.style.pointerEvents = "auto";
+
+                const link = document.createElement('a');
+                link.download = `IG-Profile-Mockup-${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+            }).catch(err => {
+                alert("Error generating image.");
+                console.error(err);
+                btn.innerHTML = originalIcon + ' Generate HD Mockup';
+                btn.style.pointerEvents = "auto";
+            });
+        }
+
+        updatePreview();
+    </script>
+
+    <script>(function(s){s.dataset.zone='10635559',s.src='https://gizokraijaw.net/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <script>(function(s){s.dataset.zone='10635578',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+</body>
+</html>
